@@ -1,0 +1,19 @@
+# Virtual environment
+venv/
+.venv/
+
+# Secrets (NEVER commit your API key)
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Temporary debug scripts
+test_api.py
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/

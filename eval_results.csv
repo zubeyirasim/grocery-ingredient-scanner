@@ -1,0 +1,13 @@
+﻿ID,Urun,Mod,Sure_sn,Skor,Durum,TP,FP,FN,Tam_Isabet,Yanlis_Alarmlar,Gozden_Kacanlar
+P01,Kakaolu Fındık Kreması,offline-text,0.00,48,Yüksek İşlenmiş / Riskli,3,0,0,Evet,,
+P02,Tam Tane Yulaf Ezmesi,offline-text,0.00,100,Temiz / Düşük Risk,0,0,0,Evet,,
+P03,Şeker İlavesiz Fıstık Ezmesi,offline-text,0.00,100,Temiz / Düşük Risk,0,0,0,Evet,,
+P04,Doğal Yoğurt,offline-text,0.00,100,Temiz / Düşük Risk,0,0,0,Evet,,
+P05,Şekersiz Kola,offline-text,0.00,0,Yüksek İşlenmiş / Riskli,5,0,0,Evet,,
+P06,Kremalı Gofret,offline-text,0.00,0,Yüksek İşlenmiş / Riskli,6,0,0,Evet,,
+P07,Baharatlı Patates Cipsi,offline-text,0.00,0,Yüksek İşlenmiş / Riskli,6,0,0,Evet,,
+P08,Dana Salam (E-Kodlu),offline-text,0.00,52,Dikkatli Tüketilmeli,2,0,0,Evet,,
+P09,Paketli Tost Ekmeği,offline-text,0.00,52,Dikkatli Tüketilmeli,3,0,0,Evet,,
+P10,OCR Harf Hatalı İçecek (Stres Testi),offline-text,0.00,0,Yüksek İşlenmiş / Riskli,4,0,0,Evet,,
+P11,Şekersiz Protein Bar,offline-text,0.00,34,Yüksek İşlenmiş / Riskli,4,0,0,Evet,,
+P12,Şeftalili Soğuk Çay (Doğal Aroma Tuzağı),offline-text,0.00,78,Dikkatli Tüketilmeli,1,0,0,Evet,,

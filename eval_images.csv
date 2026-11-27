@@ -1,0 +1,6 @@
+﻿ID,Urun,Mod,Sure_sn,Skor,Durum,TP,FP,FN,Tam_Isabet,Yanlis_Alarmlar,Gozden_Kacanlar
+IMG01,Yaşam Tam Buğday Unlu Bisküvi,gemini-3.5-flash-lite,1.38,27,Yüksek İşlenmiş / Riskli,4,0,0,Evet,,
+IMG02,Mayonez,gemini-3.5-flash-lite,0.90,22,Yüksek İşlenmiş / Riskli,5,0,0,Evet,,
+IMG03,Tam Yağlı Peynir,gemini-3.5-flash-lite,0.76,67,Dikkatli Tüketilmeli,2,0,0,Evet,,
+IMG04,Kırmızı Peynir,gemini-3.5-flash-lite,1.08,48,Yüksek İşlenmiş / Riskli,3,0,0,Evet,,
+IMG05,Süsse Finger Bisküvi,gemini-3.5-flash-lite,14.84,0,Yüksek İşlenmiş / Riskli,7,0,0,Evet,,

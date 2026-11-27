@@ -1,0 +1,5 @@
+streamlit
+google-genai
+rapidfuzz
+pillow
+python-dotenv

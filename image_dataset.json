@@ -1,0 +1,63 @@
+[
+  {
+    "id": "IMG01",
+    "product": "Yaşam Tam Buğday Unlu Bisküvi",
+    "image": "test_images/WhatsApp Image 2026-11-27 at 20.05.27.jpeg",
+    "raw_text": "",
+    "expected_additives": [
+      "Glikoz-Fruktoz Şurubu",
+      "Palm Yağı",
+      "Rafine Şeker",
+      "Yapay Aroma Verici"
+    ]
+  },
+  {
+    "id": "IMG02",
+    "product": "Mayonez",
+    "image": "test_images/WhatsApp Image 2026-11-27 at 20.05.27 (1).jpeg",
+    "raw_text": "",
+    "expected_additives": [
+      "Modifiye Nişasta",
+      "Potasyum Sorbat",
+      "Rafine Şeker",
+      "Sodyum Benzoat",
+      "Yapay Aroma Verici"
+    ]
+  },
+  {
+    "id": "IMG03",
+    "product": "Tam Yağlı Peynir",
+    "image": "test_images/WhatsApp Image 2026-11-27 at 20.05.28.jpeg",
+    "raw_text": "",
+    "expected_additives": [
+      "Fosfat Tuzları",
+      "Potasyum Sorbat"
+    ]
+  },
+  {
+    "id": "IMG04",
+    "product": "Kırmızı Peynir",
+    "image": "test_images/WhatsApp Image 2026-11-27 at 20.05.28 (1).jpeg",
+    "raw_text": "",
+    "expected_additives": [
+      "Fosfat Tuzları",
+      "Karragenan",
+      "Potasyum Sorbat"
+    ]
+  },
+  {
+    "id": "IMG05",
+    "product": "Süsse Finger Bisküvi",
+    "image": "test_images/WhatsApp Image 2026-11-27 at 20.05.28 (2).jpeg",
+    "raw_text": "",
+    "expected_additives": [
+      "Palm Yağı",
+      "Rafine Şeker",
+      "Glikoz-Fruktoz Şurubu",
+      "İnvert Şeker Şurubu",
+      "Soya Lesitini",
+      "Yapay Aroma Verici",
+      "Sülfitler / Kükürt Dioksit"
+    ]
+  }
+]

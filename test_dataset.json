@@ -1,0 +1,86 @@
+[
+  {
+    "id": "P01",
+    "product": "Kakaolu Fındık Kreması",
+    "image": "",
+    "raw_text": "Şeker, Bitkisel Yağ (Palm, Ayçiçek, Pamuk, Kanola), Yağı Azaltılmış Kakao Tozu (%7,3), Yağsız Süt Tozu, Fındık Püresi (%5), Peyeyn Altı Suyu Tozu (Süt Ürünü), Emülgatör (Ayçiçek Lesitini), Aroma Verici",
+    "expected_additives": ["Rafine Şeker", "Palm Yağı", "Yapay Aroma Verici"]
+  },
+  {
+    "id": "P02",
+    "product": "Tam Tane Yulaf Ezmesi",
+    "image": "",
+    "raw_text": "Tam tane yulaf ezmesi (%100). Eser miktarda glüten içerebilir.",
+    "expected_additives": []
+  },
+  {
+    "id": "P03",
+    "product": "Şeker İlavesiz Fıstık Ezmesi",
+    "image": "",
+    "raw_text": "Kavrulmuş yer fıstığı (%100). Şeker ilavesiz, koruyucu içermez.",
+    "expected_additives": []
+  },
+  {
+    "id": "P04",
+    "product": "Doğal Yoğurt",
+    "image": "",
+    "raw_text": "Pastörize inek sütü, yoğurt kültürü.",
+    "expected_additives": []
+  },
+  {
+    "id": "P05",
+    "product": "Şekersiz Kola",
+    "image": "",
+    "raw_text": "Su, karbondioksit, renklendirici (amonyak karamel E 150d), asitlik düzenleyici (fosforik asit), tatlandırıcılar (aspartam, asesülfam K), aroma vericiler, kafein.",
+    "expected_additives": ["Karamel Renklendirici (E150c/d)", "Fosfat Tuzları", "Aspartam", "Asesülfam K", "Yapay Aroma Verici"]
+  },
+  {
+    "id": "P06",
+    "product": "Kremalı Gofret",
+    "image": "",
+    "raw_text": "Buğday unu, bitkisel yağ (palm), şeker, glikoz-fruktoz şurubu, peynir altı suyu tozu, emülgatör (soya lesitini), kabartıcılar, aroma verici (vanilin).",
+    "expected_additives": ["Palm Yağı", "Rafine Şeker", "Glikoz-Fruktoz Şurubu", "Soya Lesitini", "Yapay Aroma Verici", "Sentetik Vanilin"]
+  },
+  {
+    "id": "P07",
+    "product": "Baharatlı Patates Cipsi",
+    "image": "",
+    "raw_text": "Patates, bitkisel yağ (palm olein), baharat çeşnisi (maltodekstrin, tuz, şeker, lezzet artırıcılar (monosodyum glutamat, disodyum guanilat, disodyum inosinat), aroma vericiler).",
+    "expected_additives": ["Palm Yağı", "Maltodekstrin", "Rafine Şeker", "Monosodyum Glutamat (MSG)", "Disodyum Ribonükleotidler", "Yapay Aroma Verici"]
+  },
+  {
+    "id": "P08",
+    "product": "Dana Salam (E-Kodlu)",
+    "image": "",
+    "raw_text": "Dana eti, su, nişasta, tuz, stabilizatör (E 450, E 451), koruyucu (E-250), antioksidan (askorbik asit).",
+    "expected_additives": ["Fosfat Tuzları", "Sodyum Nitrit"]
+  },
+  {
+    "id": "P09",
+    "product": "Paketli Tost Ekmeği",
+    "image": "",
+    "raw_text": "Buğday unu, su, maya, bitkisel yağ (ayçiçek), şeker, tuz, emülgatör (yağ asitlerinin mono ve digliseritleri), koruyucu (kalsiyum propiyonat).",
+    "expected_additives": ["Rafine Şeker", "Mono ve Digliseritler", "Kalsiyum Propiyonat"]
+  },
+  {
+    "id": "P10",
+    "product": "OCR Harf Hatalı İçecek (Stres Testi)",
+    "image": "",
+    "raw_text": "Su, glikoz-fruktoz surubu, asitlik düzenleyici, koruyucu (sodyum benzot, potasyum sorbt), maltodekstrn",
+    "expected_additives": ["Glikoz-Fruktoz Şurubu", "Sodyum Benzoat", "Potasyum Sorbat", "Maltodekstrin"]
+  },
+  {
+    "id": "P11",
+    "product": "Şekersiz Protein Bar",
+    "image": "",
+    "raw_text": "Tatlandırıcılar (maltitol, sorbitol, sukraloz), süt proteini, kakao yağı, emülgatör (soya lesitini).",
+    "expected_additives": ["Maltitol", "Sorbitol", "Sukraloz", "Soya Lesitini"]
+  },
+  {
+    "id": "P12",
+    "product": "Şeftalili Soğuk Çay (Doğal Aroma Tuzağı)",
+    "image": "",
+    "raw_text": "Su, şeker, siyah çay ekstraktı, asitlik düzenleyici (sitrik asit), doğal aroma verici.",
+    "expected_additives": ["Rafine Şeker"]
+  }
+]
