@@ -74,7 +74,8 @@ if uploaded_file:
         prompt = (
             "Bu fotoğraftaki gıda ürününün SADECE 'İçindekiler' (Ingredients) "
             "kısmındaki metni eksiksiz oku ve virgülle ayrılmış düz metin olarak döndür. "
-            "Yorum yapma, özetleme, başlık ekleme. "
+            "Bariz Türkçe OCR harf hatalarını düzelt (örneğin 'Peyeyn' yerine 'Peynir'), "
+            "ancak pakette yazmayan hiçbir bileşeni ekleme. Yorum yapma, özetleme, başlık ekleme. "
             "Eğer içindekiler kısmı okunamıyorsa sadece 'OKUNAMADI' yaz."
         )
 
