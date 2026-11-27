@@ -72,11 +72,11 @@ if uploaded_file:
 
     if st.button("İçeriği Analiz Et", type="primary"):
         prompt = (
-            "Bu fotoğraftaki gıda ürününün SADECE 'İçindekiler' (Ingredients) "
-            "kısmındaki metni eksiksiz oku ve virgülle ayrılmış düz metin olarak döndür. "
-            "Bariz Türkçe OCR harf hatalarını düzelt (örneğin 'Peyeyn' yerine 'Peynir'), "
-            "ancak pakette yazmayan hiçbir bileşeni ekleme. Yorum yapma, özetleme, başlık ekleme. "
-            "Eğer içindekiler kısmı okunamıyorsa sadece 'OKUNAMADI' yaz."
+            "Bu fotoğraftaki gıda ürününün SADECE Türkçe 'İçindekiler' kısmındaki maddeleri "
+            "virgülle ayrılmış düz metin olarak döndür. Pakette başka diller (İngilizce, Fransızca, "
+            "Arapça vb.) varsa onları tamamen atla. Ürün adını, dil kodunu (/TR/) ve 'İçindekiler:' "
+            "başlığını yazma, sadece bileşenleri listele. Bariz Türkçe OCR harf hatalarını düzelt, "
+            "pakette olmayan hiçbir şeyi ekleme. Okunamıyorsa sadece 'OKUNAMADI' yaz."
         )
 
         with st.spinner("Fotoğraftaki içindekiler okunuyor..."):
