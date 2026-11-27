@@ -3,3 +3,4 @@ google-genai
 rapidfuzz
 pillow
 python-dotenv
+pillow-heif

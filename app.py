@@ -2,6 +2,8 @@ import os
 from concurrent.futures import ThreadPoolExecutor, TimeoutError
 import streamlit as st
 from PIL import Image
+from pillow_heif import register_heif_opener
+register_heif_opener()
 from dotenv import load_dotenv
 from google import genai
 from analyser import analyze_ingredients
@@ -59,7 +61,7 @@ def extract_ingredients(prompt_text: str, img: Image.Image) -> tuple[str, str]:
 
 uploaded_file = st.file_uploader(
     "Ürünün 'İçindekiler' kısmının net bir fotoğrafını yükle",
-    type=["jpg", "jpeg", "png", "webp"],
+    type=["jpg", "jpeg", "png", "webp", "heic", "heif"],
 )
 
 if uploaded_file:
