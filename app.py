@@ -1,9 +1,11 @@
 import os
 from concurrent.futures import ThreadPoolExecutor, TimeoutError
 import streamlit as st
-from PIL import Image
+from PIL import Image, ImageOps, UnidentifiedImageError
 from pillow_heif import register_heif_opener
+
 register_heif_opener()
+
 from dotenv import load_dotenv
 from google import genai
 from analyser import analyze_ingredients
@@ -19,6 +21,8 @@ MODEL_CANDIDATES = [
     "gemini-3.8-flash",
 ]
 
+MAX_FILE_MB = 15
+
 st.set_page_config(page_title="İçerik & Katkı Tarayıcısı v2", layout="centered")
 st.title("Market Ürünü İçerik Tarayıcısı")
 st.caption("Hibrit Mimari v2: Vision OCR + Sıra Ağırlıklı Katkı Analiz Motoru")
@@ -29,6 +33,7 @@ if not api_key:
         api_key = st.secrets["GEMINI_API_KEY"]
     except Exception:
         api_key = None
+
 if not api_key:
     st.error(".env dosyasında GEMINI_API_KEY bulunamadı. Lütfen anahtarını ekle.")
     st.stop()
@@ -36,9 +41,63 @@ if not api_key:
 client = genai.Client(api_key=api_key)
 
 
-def extract_ingredients(prompt_text: str, img: Image.Image) -> tuple[str, str]:
+def load_and_validate_image(file_obj) -> tuple[Image.Image | None, str | None, float]:
+    """Yüklenen dosyayı doğrular; (Image, hata_mesajı, boyut_mb) döndürür."""
+    size_bytes = getattr(file_obj, "size", 0) or 0
+    size_mb = size_bytes / (1024 * 1024)
+
+    if size_bytes == 0:
+        return None, "Dosya boş geldi (0 KB). Fotoğraf tam aktarılamadı, tekrar seçmeyi dene.", 0.0
+
+    if size_mb > MAX_FILE_MB:
+        return (
+            None,
+            f"Fotoğraf çok büyük ({size_mb:.1f} MB). En fazla {MAX_FILE_MB} MB destekleniyor. "
+            "Fotoğrafın ekran görüntüsünü alıp yükleyebilirsin.",
+            size_mb,
+        )
+
+    try:
+        file_obj.seek(0)
+        img = Image.open(file_obj)
+        img.load()  # Dosyanın yarım inmiş veya bozuk olup olmadığını burada yakalar
+        img = ImageOps.exif_transpose(img)  # Telefonların yan/ters çektiği fotoğrafları düzeltir
+        if img.mode != "RGB":
+            img = img.convert("RGB")
+        img.thumbnail((1280, 1280))
+        return img, None, size_mb
+    except UnidentifiedImageError:
+        return (
+            None,
+            f"'{file_obj.name}' dosyası fotoğraf olarak okunamadı. Desteklenmeyen veya bozuk bir "
+            "format olabilir; fotoğrafın ekran görüntüsünü alıp yüklemeyi dene.",
+            size_mb,
+        )
+    except Exception as e:
+        return None, f"Fotoğraf açılırken beklenmeyen bir sorun çıktı ({type(e).__name__}).", size_mb
+
+
+def format_api_error(raw_err: str) -> str:
+    """Teknik API hatalarını kullanıcının anlayacağı Türkçe açıklamaya çevirir."""
+    low = raw_err.lower()
+    if "429" in low or "quota" in low or "resource_exhausted" in low:
+        return "Günlük ücretsiz okuma kotası dolmuş görünüyor. Birkaç dakika sonra tekrar dene."
+    if "503" in low or "unavailable" in low or "overloaded" in low:
+        return "Yapay zeka sunucusu şu an çok yoğun. 10–15 saniye bekleyip tekrar dene."
+    if "zaman aşımı" in low or "timeout" in low:
+        return "Sunucu zaman aşımına uğradı. İnternet bağlantın zayıf olabilir, tekrar dene."
+    if "connection" in low or "network" in low:
+        return "İnternet bağlantısı koptu. Bağlantıyı kontrol edip tekrar dene."
+    return "Yapay zeka modellerinden yanıt alınamadı. Birkaç saniye sonra tekrar dene."
+
+
+def extract_ingredients(prompt_text: str, img: Image.Image, on_attempt=None) -> tuple[str, str]:
     errors = []
-    for model_name in MODEL_CANDIDATES:
+    total = len(MODEL_CANDIDATES)
+    for idx, model_name in enumerate(MODEL_CANDIDATES, start=1):
+        if on_attempt:
+            on_attempt(idx, total, model_name)
+
         executor = ThreadPoolExecutor(max_workers=1)
         try:
             future = executor.submit(
@@ -50,29 +109,61 @@ def extract_ingredients(prompt_text: str, img: Image.Image) -> tuple[str, str]:
             text = (response.text or "").strip()
             if text:
                 return text, model_name
+            errors.append(f"{model_name}: boş yanıt")
         except TimeoutError:
             errors.append(f"{model_name}: zaman aşımı")
         except Exception as e:
             errors.append(f"{model_name}: {e}")
         finally:
             executor.shutdown(wait=False, cancel_futures=True)
+
     raise RuntimeError(" | ".join(errors))
 
 
-uploaded_file = st.file_uploader(
-    "Ürünün 'İçindekiler' kısmının net bir fotoğrafını yükle",
-    type=["jpg", "jpeg", "png", "webp", "heic", "heif"],
+input_mode = st.radio(
+    "Fotoğraf yükleme yöntemi",
+    ["Galeriden Yükle", "Kamerayla Çek"],
+    horizontal=True,
+    label_visibility="collapsed",
 )
 
-if uploaded_file:
-    image = Image.open(uploaded_file)
-    if image.mode != "RGB":
-        image = image.convert("RGB")
-    image.thumbnail((1280, 1280))
+active_file = None
+if input_mode == "Galeriden Yükle":
+    active_file = st.file_uploader(
+        "Ürünün 'İçindekiler' kısmının net bir fotoğrafını seç",
+        type=["jpg", "jpeg", "png", "webp", "heic", "heif"],
+        key="paket_yukleyici",
+    )
+    if active_file is None:
+        st.caption(
+            "İpucu: Seçim sonrası aşağıda dosya adı görünmüyorsa telefonun tarayıcıyı yenilemiş demektir; "
+            "bir kez daha seçebilir veya üstten 'Kamerayla Çek' seçeneğini kullanabilirsin."
+        )
+else:
+    active_file = st.camera_input(
+        "İçindekiler yazısını netleştirip çek",
+        key="paket_kamerasi",
+    )
+    if active_file is None:
+        st.caption("İpucu: Çok küçük yazılarda odaklanmazsa normal kamerayla çekip 'Galeriden Yükle'den seçebilirsin.")
 
-    st.image(image, caption="Yüklenen Paket", use_container_width=True)
 
-    if st.button("İçeriği Analiz Et", type="primary"):
+if active_file is not None:
+    image, error_msg, size_mb = load_and_validate_image(active_file)
+
+    if error_msg:
+        st.error(f"Fotoğraf yüklenemedi: {error_msg}")
+        st.stop()
+
+    st.success(f"Fotoğraf yüklendi ({size_mb:.1f} MB) — Analize hazır.")
+    analyze_clicked = st.button("İçeriği Analiz Et", type="primary", use_container_width=True)
+
+    with st.expander("Yüklenen fotoğrafı gör", expanded=False):
+        st.image(image, width=300)
+
+    if analyze_clicked:
+        progress_bar = st.progress(15, text="Fotoğraf yapay zekaya hazırlanıyor...")
+
         prompt = (
             "Bu fotoğraftaki gıda ürününün SADECE Türkçe 'İçindekiler' kısmındaki maddeleri "
             "virgülle ayrılmış düz metin olarak döndür. Pakette başka diller (İngilizce, Fransızca, "
@@ -81,24 +172,41 @@ if uploaded_file:
             "pakette olmayan hiçbir şeyi ekleme. Okunamıyorsa sadece 'OKUNAMADI' yaz."
         )
 
-        with st.spinner("Fotoğraftaki içindekiler okunuyor..."):
-            try:
-                raw_text, used_model = extract_ingredients(prompt, image)
-            except Exception as e:
-                st.error(f"Hiçbir model yanıt vermedi: {e}")
-                st.stop()
+        def update_ocr_progress(idx: int, total: int, _model_name: str):
+            pct = min(30 + int((idx - 1) * (40 / max(total, 1))), 70)
+            label = (
+                "Yapay zeka içindekiler yazısını okuyor (3–5 sn)..."
+                if idx == 1
+                else f"İlk model yanıt vermedi, yedek model deneniyor ({idx}/{total})..."
+            )
+            progress_bar.progress(pct, text=label)
 
-        if not raw_text or raw_text == "OKUNAMADI":
-            st.warning("İçindekiler kısmı okunamadı. Daha aydınlık ve net bir fotoğraf dene.")
+        try:
+            raw_text, used_model = extract_ingredients(prompt, image, on_attempt=update_ocr_progress)
+        except Exception as e:
+            progress_bar.empty()
+            st.error(format_api_error(str(e)))
+            with st.expander("Teknik hata detayı"):
+                st.code(str(e))
             st.stop()
 
+        if not raw_text or "OKUNAMADI" in raw_text.upper():
+            progress_bar.empty()
+            st.warning(
+                "Fotoğraftaki 'İçindekiler' yazısı okunamadı. "
+                "Daha aydınlık bir yerde, yazıya yaklaşıp bulanık olmadan tekrar çek."
+            )
+            st.stop()
+
+        progress_bar.progress(85, text="Katkı maddeleri ve risk skoru hesaplanıyor...")
         result = analyze_ingredients(raw_text)
+        progress_bar.progress(100, text="Analiz tamamlandı!")
 
         st.divider()
         col1, col2 = st.columns(2)
         col1.metric("Temizlik Skoru", f"{result['score']} / 100")
         col2.metric("Durum", result["verdict"])
-        st.progress(result["score"] / 100)
+        st.progress(max(0.0, min(1.0, result["score"] / 100)))
         st.caption(f"Metin çıkarma modeli: `{used_model}` | Ayrıştırılan ana bileşen: {len(result['top_items'])}")
 
         if result["findings"]:
