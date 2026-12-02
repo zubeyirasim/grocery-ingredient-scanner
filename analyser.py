@@ -7,6 +7,7 @@ RISK_PENALTY = {
     "high": 25,
     "medium": 15,
     "low": 8,
+    "info": 0,
 }
 
 NEGATION_WORDS = ("ilavesiz", "içermez", "şekersiz", "yoktur", "katkısız")
@@ -117,10 +118,12 @@ def analyze_ingredients(raw_text: str, db_path: str = "additives.json") -> dict:
 
     for additive in additives:
         best_match = None  # (confidence, rank, matched_token)
+        matched_tokens = []
 
         for alias in additive["aliases"]:
             norm_alias = normalize_text(alias)
             use_word_boundary = len(norm_alias) <= 6
+            alias_best = None
 
             for rank, _, subtokens in indexed_items:
                 for token in subtokens:
@@ -141,25 +144,42 @@ def analyze_ingredients(raw_text: str, db_path: str = "additives.json") -> dict:
 
                     if score_candidate > 0:
                         if (
-                            best_match is None
-                            or score_candidate > best_match[0]
-                            or (score_candidate == best_match[0] and rank < best_match[1])
+                            alias_best is None
+                            or score_candidate > alias_best[0]
+                            or (score_candidate == alias_best[0] and rank < alias_best[1])
+                            or (
+                                score_candidate == alias_best[0]
+                                and rank == alias_best[1]
+                                and len(token) < len(alias_best[2])
+                            )
                         ):
-                            best_match = (score_candidate, rank, token)
+                            alias_best = (score_candidate, rank, token)
+
+            if alias_best:
+                if alias_best[2] not in matched_tokens:
+                    matched_tokens.append(alias_best[2])
+                if (
+                    best_match is None
+                    or alias_best[0] > best_match[0]
+                    or (alias_best[0] == best_match[0] and alias_best[1] < best_match[1])
+                ):
+                    best_match = alias_best
 
         if best_match and additive["name"] not in seen_names:
-            confidence, rank, matched_token = best_match
+            confidence, rank, _ = best_match
             seen_names.add(additive["name"])
             base_penalty = RISK_PENALTY.get(additive["risk"], 10)
             multiplier, rank_note = get_position_multiplier(rank)
             final_penalty = int(round(base_penalty * multiplier))
+            if base_penalty == 0:
+                rank_note = f"{rank}. sıra (bilgi amaçlı, puana etkisi yok)"
 
             findings.append({
                 "name": additive["name"],
                 "category": additive["category"],
                 "risk": additive["risk"],
                 "note": additive["note"],
-                "matched_text": matched_token,
+                "matched_text": ", ".join(matched_tokens),
                 "confidence": confidence,
                 "rank": rank,
                 "rank_note": rank_note,

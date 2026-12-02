@@ -225,12 +225,28 @@ if active_file is not None:
         st.progress(max(0.0, min(1.0, result["score"] / 100)))
         st.caption(f"Metin çıkarma modeli: `{used_model}` | Ayrıştırılan ana bileşen: {len(result['top_items'])}")
 
+        risky_findings = [f for f in result["findings"] if f["penalty"] > 0]
+        if not risky_findings:
+            st.success("Veritabanındaki riskli katkı maddelerinden hiçbiri tespit edilmedi.")
+
         if result["findings"]:
             st.subheader(f"Tespit Edilen Maddeler ({len(result['findings'])})")
             for item in result["findings"]:
-                risk_label = {"high": "Yüksek", "medium": "Orta", "low": "Düşük"}[item["risk"]]
+                risk_label = {
+                    "high": "Yüksek",
+                    "medium": "Orta",
+                    "low": "Düşük",
+                    "info": "Bilgi (Endüstriyel)",
+                }.get(item["risk"], "Bilgi")
+
+                penalty_text = (
+                    f"**-{item['penalty']} puan**"
+                    if item["penalty"] > 0
+                    else "**Puan kırılmadı**"
+                )
+
                 msg = (
-                    f"**{item['name']}** ({item['category']} — Risk: {risk_label} | **-{item['penalty']} puan**)\n\n"
+                    f"**{item['name']}** ({item['category']} — {risk_label} | {penalty_text})\n\n"
                     f"{item['note']}\n\n"
                     f"_Konum:_ {item['rank_note']} · _Eşleşen ifade:_ `{item['matched_text']}` (Benzerlik: %{item['confidence']})"
                 )
@@ -240,8 +256,6 @@ if active_file is not None:
                     st.warning(msg)
                 else:
                     st.info(msg)
-        else:
-            st.success("Veritabanındaki riskli katkı maddelerinden hiçbiri tespit edilmedi.")
 
         with st.expander("Modelin Okuduğu Ham Metin ve Sıra Ayrıştırması"):
             st.markdown("**Ham OCR Çıktısı:**")

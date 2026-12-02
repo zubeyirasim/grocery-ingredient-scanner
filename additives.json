@@ -278,5 +278,23 @@
     "category": "Emülgatör",
     "risk": "low",
     "note": "Çikolata ve bisküvilerde yağ-su karışımını tutar; yaygın alerjendir ve genelde rafine soyadan üretilir."
+  },
+  {
+    "name": "Endüstriyel Un / Ekmek Enzimleri",
+    "aliases": [
+      "fungal amilaz",
+      "fungal alfa amilaz",
+      "alfa amilaz",
+      "amilaz",
+      "e1100",
+      "hemiselülaz",
+      "hemiselulaz",
+      "lipaz",
+      "e1104"
+    ],
+    "category": "Endüstriyel İşlem Yardımcısı",
+    "risk": "info",
+    "note": "Hamurun kabarması ve geç bayatlaması için kullanılan endüstriyel enzimlerdir. Pişme sırasında etkisizleştikleri için puan kırılmaz, ancak ürünün fabrikasyon üretildiğini gösterir."
   }
+  
 ]
