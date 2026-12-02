@@ -24,6 +24,22 @@ MODEL_CANDIDATES = [
 MAX_FILE_MB = 15
 
 st.set_page_config(page_title="İçerik & Katkı Tarayıcısı v2", layout="centered")
+st.set_page_config(page_title="İçerik & Katkı Tarayıcısı v2", layout="centered")
+
+st.markdown(
+    """
+    <style>
+    [data-testid="stAppViewContainer"] {
+
+        background: linear-gradient(135deg, #1e1132 0%, #3b2060 50%, #191838 100%);
+    }
+    [data-testid="stHeader"] {
+        background: transparent;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 st.title("Market Ürünü İçerik Tarayıcısı")
 st.caption("Hibrit Mimari v2: Vision OCR + Sıra Ağırlıklı Katkı Analiz Motoru")
 
