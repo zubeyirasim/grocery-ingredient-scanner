@@ -10,27 +10,54 @@ RISK_PENALTY = {
     "info": 0,
 }
 
-NEGATION_WORDS = ("ilavesiz", "içermez", "şekersiz", "yoktur", "katkısız")
 
-# Katkı maddeleriyle yazımı çok benzeyen zararsız bileşenler (örn. askorbik asit vs sorbik asit)
-SAFE_EXACT_TOKENS = {
-    "askorbik asit",
-    "ascorbic acid",
-    "sitrik asit",
-    "citric acid",
-    "laktik asit",
-    "malik asit",
-    "tartarik asit",
-}
-
-
-def normalize_text(text: str) -> str:
-    tr_map = str.maketrans("İIĞÜŞÖÇ", "iığüşöç")
-    cleaned = text.translate(tr_map).lower()
+def fold_for_match(text: str) -> str:
+    """Türkçe ve İngilizce büyük harfli etiketlerde (I/İ/ı) eşleşme bozulmasın diye ortak forma çevirir."""
+    fold_map = str.maketrans("İIıĞÜŞÖÇ", "iiiğüşöç")
+    cleaned = text.translate(fold_map).lower()
     # E 250 veya E-250 gibi yazımları e250 haline getirir
     cleaned = re.sub(r"\be[\s\-]+(\d{3,4}[a-z]?)\b", r"e\1", cleaned)
     cleaned = re.sub(r"\s+", " ", cleaned)
     return cleaned.strip()
+
+
+NEGATION_WORDS = tuple(
+    fold_for_match(w)
+    for w in (
+        "ilavesiz",
+        "içermez",
+        "şekersiz",
+        "yoktur",
+        "katkısız",
+        "sugar free",
+        "sugar-free",
+        "no added",
+        "without",
+        "free from",
+        "zero sugar",
+        "preservative free",
+        "preservative-free",
+    )
+)
+
+# Katkı maddeleriyle yazımı çok benzeyen zararsız bileşenler (örn. askorbik asit vs sorbik asit)
+SAFE_EXACT_TOKENS = {
+    fold_for_match(t)
+    for t in (
+        "askorbik asit",
+        "ascorbic acid",
+        "sitrik asit",
+        "citric acid",
+        "laktik asit",
+        "lactic acid",
+        "malik asit",
+        "malic acid",
+        "tartarik asit",
+        "tartaric acid",
+        "kalsiyum karbonat",
+        "calcium carbonate",
+    )
+}
 
 
 def split_top_level(text: str) -> list[str]:
@@ -64,17 +91,24 @@ def split_top_level(text: str) -> list[str]:
     return items
 
 
-def extract_subtokens(item_text: str) -> list[str]:
-    """Bir ana maddenin kendisini ve parantez/virgül içi alt bileşenlerini çıkarır."""
-    norm_full = normalize_text(item_text)
-    parts = re.split(r"[\(\)\[\],;/]+", norm_full)
-    tokens = [p.strip(" .:-") for p in parts if p.strip(" .:-")]
-    if norm_full not in tokens:
-        tokens.insert(0, norm_full)
-    return tokens
+def extract_subtokens(item_text: str) -> list[tuple[str, str]]:
+    """Ana maddeyi ve parantez/virgül içi alt bileşenleri (görünen_metin, eşleşme_anahtarı) olarak çıkarır."""
+    clean_full = re.sub(r"\s+", " ", item_text).strip(" .:-")
+    parts = re.split(r"[\(\)\[\],;/]+", clean_full)
+    raw_tokens = [p.strip(" .:-") for p in parts if p.strip(" .:-")]
+    if clean_full and clean_full not in raw_tokens:
+        raw_tokens.insert(0, clean_full)
+    return [(t, fold_for_match(t)) for t in raw_tokens]
 
 
-def get_position_multiplier(rank: int) -> tuple[float, str]:
+def get_position_multiplier(rank: int, lang: str = "tr") -> tuple[float, str]:
+    if lang == "en":
+        if rank <= 3:
+            return 1.5, f"#{rank} (top 3 - high proportion, 1.5x impact)"
+        if rank <= 6:
+            return 1.2, f"#{rank} (upper list, 1.2x impact)"
+        return 1.0, f"#{rank} (standard impact)"
+
     if rank <= 3:
         return 1.5, f"{rank}. sıra (ilk 3 - yüksek oran, 1.5x etki)"
     if rank <= 6:
@@ -91,24 +125,41 @@ def is_excluded(token: str, alias: str) -> bool:
     # Bilinen zararsız bileşenleri (örn. C vitamini = askorbik asit) doğrudan koru
     if token in SAFE_EXACT_TOKENS:
         return True
-    if "askorbik" in token and "sorbik" in alias:
+    if ("askorbik" in token and "sorbik" in alias) or ("ascorbic" in token and "sorbic" in alias):
         return True
 
-    # "doğal aroma verici" masumdur; "doğala özdeş aroma" sentetiktir
+    # "doğal aroma verici" / "natural flavor" masumdur; "doğala özdeş" veya "natural and artificial" sentetiktir
     if "aroma" in alias and "doğal" in token and "doğala özdeş" not in token:
         return True
+    if (
+        ("flavor" in alias or "flavour" in alias)
+        and "natural" in token
+        and "nature identical" not in token
+        and "artificial" not in token
+    ):
+        return True
 
-    # "şeker ilavesiz", "koruyucu içermez" gibi ifadelerde yanlış alarmı engelle
+    # "şeker ilavesiz", "no added sugar", "preservative free" gibi ifadelerde yanlış alarmı engelle
     if any(neg in token for neg in NEGATION_WORDS):
-        if alias in ("şeker", "sugar", "koruyucu") or "şeker" in alias:
+        if (
+            alias in ("şeker", "sugar", "koruyucu", "preservative")
+            or "şeker" in alias
+            or "sugar" in alias
+        ):
             return True
 
     return False
 
 
-def analyze_ingredients(raw_text: str, db_path: str = "additives.json") -> dict:
+def analyze_ingredients(raw_text: str, db_path: str = "additives.json", lang: str = "tr") -> dict:
+    lang = "en" if lang == "en" else "tr"
     additives = load_additives(db_path)
-    cleaned_raw = re.sub(r"^(içindekiler|ingredients)\s*:\s*", "", raw_text.strip(), flags=re.IGNORECASE)
+    cleaned_raw = re.sub(
+        r"^(içindekiler|İçindekiler|İÇİNDEKİLER|ingredients)\s*:\s*",
+        "",
+        raw_text.strip(),
+        flags=re.IGNORECASE,
+    )
 
     top_items = split_top_level(cleaned_raw)
     indexed_items = [(idx + 1, item, extract_subtokens(item)) for idx, item in enumerate(top_items)]
@@ -117,16 +168,17 @@ def analyze_ingredients(raw_text: str, db_path: str = "additives.json") -> dict:
     seen_names = set()
 
     for additive in additives:
-        best_match = None  # (confidence, rank, matched_token)
+        best_match = None  # (confidence, rank, display_token, match_key)
         matched_tokens = []
+        seen_matched_keys = set()
 
         for alias in additive["aliases"]:
-            norm_alias = normalize_text(alias)
+            norm_alias = fold_for_match(alias)
             use_word_boundary = len(norm_alias) <= 6
             alias_best = None
 
             for rank, _, subtokens in indexed_items:
-                for token in subtokens:
+                for display_tok, token in subtokens:
                     if is_excluded(token, norm_alias):
                         continue
 
@@ -150,14 +202,16 @@ def analyze_ingredients(raw_text: str, db_path: str = "additives.json") -> dict:
                             or (
                                 score_candidate == alias_best[0]
                                 and rank == alias_best[1]
-                                and len(token) < len(alias_best[2])
+                                and len(token) < len(alias_best[3])
                             )
                         ):
-                            alias_best = (score_candidate, rank, token)
+                            alias_best = (score_candidate, rank, display_tok, token)
 
             if alias_best:
-                if alias_best[2] not in matched_tokens:
-                    matched_tokens.append(alias_best[2])
+                _, _, display_tok, match_key = alias_best
+                if match_key not in seen_matched_keys:
+                    seen_matched_keys.add(match_key)
+                    matched_tokens.append(display_tok)
                 if (
                     best_match is None
                     or alias_best[0] > best_match[0]
@@ -166,19 +220,27 @@ def analyze_ingredients(raw_text: str, db_path: str = "additives.json") -> dict:
                     best_match = alias_best
 
         if best_match and additive["name"] not in seen_names:
-            confidence, rank, _ = best_match
+            confidence, rank, _, _ = best_match
             seen_names.add(additive["name"])
             base_penalty = RISK_PENALTY.get(additive["risk"], 10)
-            multiplier, rank_note = get_position_multiplier(rank)
+            multiplier, rank_note = get_position_multiplier(rank, lang=lang)
             final_penalty = int(round(base_penalty * multiplier))
             if base_penalty == 0:
-                rank_note = f"{rank}. sıra (bilgi amaçlı, puana etkisi yok)"
+                rank_note = (
+                    f"#{rank} (informational only, no score penalty)"
+                    if lang == "en"
+                    else f"{rank}. sıra (bilgi amaçlı, puana etkisi yok)"
+                )
+
+            name = additive.get("name_en", additive["name"]) if lang == "en" else additive["name"]
+            category = additive.get("category_en", additive["category"]) if lang == "en" else additive["category"]
+            note = additive.get("note_en", additive["note"]) if lang == "en" else additive["note"]
 
             findings.append({
-                "name": additive["name"],
-                "category": additive["category"],
+                "name": name,
+                "category": category,
                 "risk": additive["risk"],
-                "note": additive["note"],
+                "note": note,
                 "matched_text": ", ".join(matched_tokens),
                 "confidence": confidence,
                 "rank": rank,
@@ -190,12 +252,20 @@ def analyze_ingredients(raw_text: str, db_path: str = "additives.json") -> dict:
 
     score = max(0, 100 - sum(f["penalty"] for f in findings))
 
-    if score >= 80:
-        verdict = "Temiz / Düşük Risk"
-    elif score >= 50:
-        verdict = "Dikkatli Tüketilmeli"
+    if lang == "en":
+        if score >= 80:
+            verdict = "Clean / Low Risk"
+        elif score >= 50:
+            verdict = "Consume with Caution"
+        else:
+            verdict = "Ultra-Processed / High Risk"
     else:
-        verdict = "Yüksek İşlenmiş / Riskli"
+        if score >= 80:
+            verdict = "Temiz / Düşük Risk"
+        elif score >= 50:
+            verdict = "Dikkatli Tüketilmeli"
+        else:
+            verdict = "Yüksek İşlenmiş / Riskli"
 
     return {
         "score": score,

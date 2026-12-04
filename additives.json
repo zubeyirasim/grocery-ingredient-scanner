@@ -1,303 +1,434 @@
 [
   {
     "name": "Rafine Şeker",
-    "aliases": ["şeker", "toz şeker", "beyaz şeker", "pancar şekeri", "kristal şeker", "kamış şekeri", "pudra şekeri", "sugar"],
+    "name_en": "Refined Sugar",
+    "aliases": ["şeker", "toz şeker", "beyaz şeker", "pancar şekeri", "kristal şeker", "kamış şekeri", "pudra şekeri", "sugar", "cane sugar", "beet sugar", "granulated sugar", "powdered sugar", "icing sugar"],
     "category": "Eklenmiş Şeker",
+    "category_en": "Added Sugar",
     "risk": "medium",
-    "note": "Rafine sakaroz; özellikle ilk 3 sırada yer alıyorsa ürünün ana bileşeni şekerdir."
+    "note": "Rafine sakaroz; özellikle ilk 3 sırada yer alıyorsa ürünün ana bileşeni şekerdir.",
+    "note_en": "Refined sucrose; if listed within the first 3 ingredients, sugar is a primary component of the product."
   },
   {
     "name": "Glikoz-Fruktoz Şurubu",
-    "aliases": ["glikoz-fruktoz şurubu", "glikoz fruktoz şurubu", "glikoz şurubu", "fruktoz şurubu", "mısır şurubu", "yüksek fruktozlu mısır şurubu", "glucose syrup"],
+    "name_en": "Glucose-Fructose Syrup",
+    "aliases": ["glikoz-fruktoz şurubu", "glikoz fruktoz şurubu", "glikoz şurubu", "fruktoz şurubu", "mısır şurubu", "yüksek fruktozlu mısır şurubu", "glucose syrup", "glucose-fructose syrup", "fructose syrup", "corn syrup", "high fructose corn syrup", "hfcs"],
     "category": "Eklenmiş Şeker / Şurup",
+    "category_en": "Added Sugar / Syrup",
     "risk": "high",
-    "note": "Endüstriyel sıvı şeker; kan şekerini hızla yükseltir ve karaciğer yağlanmasıyla ilişkilendirilir."
+    "note": "Endüstriyel sıvı şeker; kan şekerini hızla yükseltir ve karaciğer yağlanmasıyla ilişkilendirilir.",
+    "note_en": "Industrial liquid sugar; causes rapid blood sugar spikes and is linked to fatty liver accumulation."
   },
   {
     "name": "İnvert Şeker Şurubu",
-    "aliases": ["invert şeker şurubu", "invert şeker", "invert sugar"],
+    "name_en": "Invert Sugar Syrup",
+    "aliases": ["invert şeker şurubu", "invert şeker", "invert sugar", "invert sugar syrup"],
     "category": "Eklenmiş Şeker / Şurup",
+    "category_en": "Added Sugar / Syrup",
     "risk": "high",
-    "note": "Glikoz ve fruktoza ayrıştırılmış sıvı şeker; unlu mamul ve bisküvilerde raf ömrü için kullanılır."
+    "note": "Glikoz ve fruktoza ayrıştırılmış sıvı şeker; unlu mamul ve bisküvilerde raf ömrü için kullanılır.",
+    "note_en": "Liquid sugar split into glucose and fructose; used in baked goods and biscuits to retain moisture and extend shelf life."
   },
   {
     "name": "Dekstroz",
-    "aliases": ["dekstroz", "dextrose", "dekstroz monohidrat"],
+    "name_en": "Dextrose",
+    "aliases": ["dekstroz", "dextrose", "dekstroz monohidrat", "dextrose monohydrate"],
     "category": "Eklenmiş Şeker",
+    "category_en": "Added Sugar",
     "risk": "medium",
-    "note": "Genelde mısırdan elde edilen saf glikoz; kan şekerini çok hızlı yükseltir."
+    "note": "Genelde mısırdan elde edilen saf glikoz; kan şekerini çok hızlı yükseltir.",
+    "note_en": "Pure glucose typically derived from corn; spikes blood glucose very rapidly."
   },
   {
     "name": "Maltodekstrin",
+    "name_en": "Maltodextrin",
     "aliases": ["maltodekstrin", "maltodextrin"],
     "category": "İşlenmiş Nişasta / Dolgu",
+    "category_en": "Processed Starch / Filler",
     "risk": "medium",
-    "note": "Şeker olarak sayılmasa da glisemik indeksi sofra şekerinden yüksek işlenmiş nişasta türevidir."
+    "note": "Şeker olarak sayılmasa da glisemik indeksi sofra şekerinden yüksek işlenmiş nişasta türevidir.",
+    "note_en": "Not legally counted as sugar, yet it is a processed starch derivative with a glycemic index higher than table sugar."
   },
   {
     "name": "Modifiye Nişasta",
-    "aliases": ["modifiye nişasta", "modifiye mısır nişastası", "modifiye patates nişastası", "modifiye tapyoka nişastası", "e1422", "e1442"],
+    "name_en": "Modified Starch",
+    "aliases": ["modifiye nişasta", "modifiye mısır nişastası", "modifiye patates nişastası", "modifiye tapyoka nişastası", "modified starch", "modified food starch", "modified corn starch", "modified potato starch", "modified tapioca starch", "e1422", "e1442"],
     "category": "Kıvam Artırıcı",
+    "category_en": "Thickener",
     "risk": "low",
-    "note": "Kıvam ve ısı dayanımı için kimyasal/fiziksel işlemden geçirilmiş nişasta."
+    "note": "Kıvam ve ısı dayanımı için kimyasal/fiziksel işlemden geçirilmiş nişasta.",
+    "note_en": "Starch chemically or physically altered to improve texture stability and heat resistance."
   },
   {
     "name": "Aspartam",
+    "name_en": "Aspartame",
     "aliases": ["aspartam", "aspartame", "e951"],
     "category": "Yapay Tatlandırıcı",
+    "category_en": "Artificial Sweetener",
     "risk": "high",
-    "note": "Yaygın sentetik tatlandırıcı; yüksek tüketimi tartışmalıdır ve fenilalanin kaynağıdır."
+    "note": "Yaygın sentetik tatlandırıcı; yüksek tüketimi tartışmalıdır ve fenilalanin kaynağıdır.",
+    "note_en": "Common synthetic sweetener; heavy consumption remains debated and it is a source of phenylalanine."
   },
   {
     "name": "Asesülfam K",
-    "aliases": ["asesülfam k", "asesülfam potasyum", "acesulfame k", "e950"],
+    "name_en": "Acesulfame K",
+    "aliases": ["asesülfam k", "asesülfam potasyum", "acesulfame k", "acesulfame potassium", "e950"],
     "category": "Yapay Tatlandırıcı",
+    "category_en": "Artificial Sweetener",
     "risk": "high",
-    "note": "Genelde aspartam veya sukralozla birlikte kullanılan kalorisiz sentetik tatlandırıcı."
+    "note": "Genelde aspartam veya sukralozla birlikte kullanılan kalorisiz sentetik tatlandırıcı.",
+    "note_en": "Zero-calorie synthetic sweetener frequently paired with aspartame or sucralose."
   },
   {
     "name": "Sukraloz",
+    "name_en": "Sucralose",
     "aliases": ["sukraloz", "sucralose", "e955"],
     "category": "Yapay Tatlandırıcı",
+    "category_en": "Artificial Sweetener",
     "risk": "medium",
-    "note": "Klorlanmış şeker türevi yoğun tatlandırıcı; bağırsak mikrobiyotası üzerindeki etkileri araştırılmaktadır."
+    "note": "Klorlanmış şeker türevi yoğun tatlandırıcı; bağırsak mikrobiyotası üzerindeki etkileri araştırılmaktadır.",
+    "note_en": "Chlorinated sugar-derived intense sweetener; its effects on gut microbiota are under ongoing research."
   },
   {
     "name": "Sakarin",
-    "aliases": ["sakarin", "sodyum sakarin", "saccharin", "e954"],
+    "name_en": "Saccharin",
+    "aliases": ["sakarin", "sodyum sakarin", "saccharin", "sodium saccharin", "e954"],
     "category": "Yapay Tatlandırıcı",
+    "category_en": "Artificial Sweetener",
     "risk": "high",
-    "note": "Eski nesil sentetik tatlandırıcı; diyet içecek ve şekerlemelerde kullanılır."
+    "note": "Eski nesil sentetik tatlandırıcı; diyet içecek ve şekerlemelerde kullanılır.",
+    "note_en": "Older-generation synthetic sweetener used in diet beverages and confectionery."
   },
   {
     "name": "Siklamat",
-    "aliases": ["siklamat", "sodyum siklamat", "cyclamate", "e952"],
+    "name_en": "Cyclamate",
+    "aliases": ["siklamat", "sodyum siklamat", "cyclamate", "sodium cyclamate", "e952"],
     "category": "Yapay Tatlandırıcı",
+    "category_en": "Artificial Sweetener",
     "risk": "high",
-    "note": "Bazı ülkelerde kısıtlanan veya yasaklanan sentetik tatlandırıcı."
+    "note": "Bazı ülkelerde kısıtlanan veya yasaklanan sentetik tatlandırıcı.",
+    "note_en": "Synthetic sweetener restricted or banned in several countries."
   },
   {
     "name": "Maltitol",
-    "aliases": ["maltitol", "maltitol şurubu", "e965"],
+    "name_en": "Maltitol",
+    "aliases": ["maltitol", "maltitol şurubu", "maltitol syrup", "e965"],
     "category": "Tatlandırıcı (Şeker Alkolü)",
+    "category_en": "Sweetener (Sugar Alcohol)",
     "risk": "medium",
-    "note": "Şekersiz ürünlerde sık kullanılır; glisemik etkisi tamamen sıfır değildir ve sindirim sorunları yapabilir."
+    "note": "Şekersiz ürünlerde sık kullanılır; glisemik etkisi tamamen sıfır değildir ve sindirim sorunları yapabilir.",
+    "note_en": "Common in sugar-free products; still carries a noticeable glycemic impact and may cause digestive discomfort."
   },
   {
     "name": "Sorbitol",
-    "aliases": ["sorbitol", "sorbitol şurubu", "e420"],
+    "name_en": "Sorbitol",
+    "aliases": ["sorbitol", "sorbitol şurubu", "sorbitol syrup", "e420"],
     "category": "Tatlandırıcı (Şeker Alkolü)",
+    "category_en": "Sweetener (Sugar Alcohol)",
     "risk": "low",
-    "note": "Nem tutucu ve tatlandırıcı olarak kullanılır; yüksek miktarda laksatif etki yapabilir."
+    "note": "Nem tutucu ve tatlandırıcı olarak kullanılır; yüksek miktarda laksatif etki yapabilir.",
+    "note_en": "Used as a humectant and sweetener; high intake can have a laxative effect."
   },
   {
     "name": "Palm Yağı",
-    "aliases": ["palm", "palm yağı", "hurma yağı", "palm olein", "palm stearin", "palmiye yağı"],
+    "name_en": "Palm Oil",
+    "aliases": ["palm", "palm yağı", "hurma yağı", "palm olein", "palm stearin", "palmiye yağı", "palm oil", "palm kernel oil", "palm fat"],
     "category": "İşlenmiş Yağ",
+    "category_en": "Processed Oil",
     "risk": "medium",
-    "note": "Doymuş yağ oranı yüksek, rafinasyon sürecinde istenmeyen bileşikler oluşabilen endüstriyel yağ."
+    "note": "Doymuş yağ oranı yüksek, rafinasyon sürecinde istenmeyen bileşikler oluşabilen endüstriyel yağ.",
+    "note_en": "High in saturated fat; industrial refining can generate undesirable processing contaminants."
   },
   {
     "name": "Hidrojenize Bitkisel Yağ",
-    "aliases": ["hidrojenize bitkisel yağ", "tam hidrojenize", "kısmi hidrojenize", "hidrojene bitkisel yağ", "bitkisel margarin"],
+    "name_en": "Hydrogenated Vegetable Oil",
+    "aliases": ["hidrojenize bitkisel yağ", "tam hidrojenize", "kısmi hidrojenize", "hidrojene bitkisel yağ", "bitkisel margarin", "hydrogenated vegetable oil", "fully hydrogenated", "partially hydrogenated", "vegetable shortening"],
     "category": "İşlenmiş Yağ",
+    "category_en": "Processed Oil",
     "risk": "high",
-    "note": "Katılaştırılmak için kimyasal hidrojenasyon işleminden geçirilmiş endüstriyel yağ."
+    "note": "Katılaştırılmak için kimyasal hidrojenasyon işleminden geçirilmiş endüstriyel yağ.",
+    "note_en": "Industrial oil chemically hardened through hydrogenation."
   },
   {
     "name": "Sodyum Nitrit",
+    "name_en": "Sodium Nitrite",
     "aliases": ["sodyum nitrit", "sodium nitrite", "e250"],
     "category": "Koruyucu",
+    "category_en": "Preservative",
     "risk": "high",
-    "note": "İşlenmiş et ürünlerinde renk ve bakteri kontrolü için kullanılır; yüksek ısıda nitrozamin oluşturabilir."
+    "note": "İşlenmiş et ürünlerinde renk ve bakteri kontrolü için kullanılır; yüksek ısıda nitrozamin oluşturabilir.",
+    "note_en": "Used in cured meats for color and bacterial control; can form nitrosamines under high heat."
   },
   {
     "name": "Sodyum Nitrat",
-    "aliases": ["sodyum nitrat", "potasyum nitrat", "e251", "e252"],
+    "name_en": "Sodium Nitrate",
+    "aliases": ["sodyum nitrat", "potasyum nitrat", "sodium nitrate", "potassium nitrate", "e251", "e252"],
     "category": "Koruyucu",
+    "category_en": "Preservative",
     "risk": "high",
-    "note": "Şarküteri ürünlerinde kullanılan nitrat bazlı koruyucu."
+    "note": "Şarküteri ürünlerinde kullanılan nitrat bazlı koruyucu.",
+    "note_en": "Nitrate-based curing preservative used in processed deli meats."
   },
   {
     "name": "Sodyum Benzoat",
-    "aliases": ["sodyum benzoat", "benzoik asit", "e211", "e210"],
+    "name_en": "Sodium Benzoate",
+    "aliases": ["sodyum benzoat", "benzoik asit", "sodium benzoate", "benzoic acid", "e211", "e210"],
     "category": "Koruyucu",
+    "category_en": "Preservative",
     "risk": "high",
-    "note": "İçecek ve soslarda küf önleyici; C vitamini (askorbik asit) ile etkileşimde riskli bileşikler oluşturabilir."
+    "note": "İçecek ve soslarda küf önleyici; C vitamini (askorbik asit) ile etkileşimde riskli bileşikler oluşturabilir.",
+    "note_en": "Mold inhibitor in drinks and sauces; can react with vitamin C (ascorbic acid) to form harmful compounds."
   },
   {
     "name": "Potasyum Sorbat",
-    "aliases": ["potasyum sorbat", "sorbik asit", "e202", "e200"],
+    "name_en": "Potassium Sorbate",
+    "aliases": ["potasyum sorbat", "sorbik asit", "potassium sorbate", "sorbic acid", "e202", "e200"],
     "category": "Koruyucu",
+    "category_en": "Preservative",
     "risk": "medium",
-    "note": "Paketli gıdalarda maya ve küf oluşumunu engelleyen yaygın sentetik koruyucu."
+    "note": "Paketli gıdalarda maya ve küf oluşumunu engelleyen yaygın sentetik koruyucu.",
+    "note_en": "Common synthetic preservative used to inhibit yeast and mold growth in packaged foods."
   },
   {
     "name": "Kalsiyum Propiyonat",
-    "aliases": ["kalsiyum propiyonat", "sodyum propiyonat", "propiyonik asit", "e282", "e281", "e280"],
+    "name_en": "Calcium Propionate",
+    "aliases": ["kalsiyum propiyonat", "sodyum propiyonat", "propiyonik asit", "calcium propionate", "sodium propionate", "propionic acid", "e282", "e281", "e280"],
     "category": "Koruyucu",
+    "category_en": "Preservative",
     "risk": "medium",
-    "note": "Paketli ekmek, lavaş ve keklerde küflenmeyi geciktiren koruyucu."
+    "note": "Paketli ekmek, lavaş ve keklerde küflenmeyi geciktiren koruyucu.",
+    "note_en": "Mold-inhibiting preservative commonly used in packaged bread, tortillas, and cakes."
   },
   {
     "name": "Sülfitler / Kükürt Dioksit",
-    "aliases": ["kükürt dioksit", "sodyum metabisülfit", "potasyum metabisülfit", "sülfit", "e220", "e223", "e224"],
+    "name_en": "Sulfites / Sulfur Dioxide",
+    "aliases": ["kükürt dioksit", "sodyum metabisülfit", "potasyum metabisülfit", "sülfit", "sulfur dioxide", "sulphur dioxide", "sodium metabisulfite", "potassium metabisulfite", "sulfites", "sulphites", "e220", "e223", "e224"],
     "category": "Koruyucu",
+    "category_en": "Preservative",
     "risk": "high",
-    "note": "Kuru meyve, sos ve atıştırmalıklarda renk koruyucu; hassas kişilerde alerji ve astımı tetikleyebilir."
+    "note": "Kuru meyve, sos ve atıştırmalıklarda renk koruyucu; hassas kişilerde alerji ve astımı tetikleyebilir.",
+    "note_en": "Color preservative in dried fruits and sauces; can trigger asthma or allergic reactions in sensitive individuals."
   },
   {
     "name": "BHA / BHT",
-    "aliases": ["bha", "bht", "bütil hidroksianisol", "bütil hidroksitoluen", "e320", "e321"],
+    "name_en": "BHA / BHT",
+    "aliases": ["bha", "bht", "bütil hidroksianisol", "bütil hidroksitoluen", "butylated hydroxyanisole", "butylated hydroxytoluene", "e320", "e321"],
     "category": "Sentetik Antioksidan",
+    "category_en": "Synthetic Antioxidant",
     "risk": "high",
-    "note": "Yağların acımasını önleyen petrol türevi sentetik antioksidan."
+    "note": "Yağların acımasını önleyen petrol türevi sentetik antioksidan.",
+    "note_en": "Petroleum-derived synthetic antioxidant used to prevent fats and oils from turning rancid."
   },
   {
     "name": "TBHQ",
-    "aliases": ["tbhq", "tersiyer bütil hidrokinon", "e319"],
+    "name_en": "TBHQ",
+    "aliases": ["tbhq", "tersiyer bütil hidrokinon", "tertiary butylhydroquinone", "e319"],
     "category": "Sentetik Antioksidan",
+    "category_en": "Synthetic Antioxidant",
     "risk": "high",
-    "note": "Kızartılmış atıştırmalık ve yağlarda raf ömrünü uzatan sentetik koruyucu."
+    "note": "Kızartılmış atıştırmalık ve yağlarda raf ömrünü uzatan sentetik koruyucu.",
+    "note_en": "Synthetic preservative used to extend shelf life in fried snacks and cooking oils."
   },
   {
     "name": "Monosodyum Glutamat (MSG)",
-    "aliases": ["monosodyum glutamat", "msg", "e621", "çin tuzu"],
+    "name_en": "Monosodium Glutamate (MSG)",
+    "aliases": ["monosodyum glutamat", "monosodium glutamate", "msg", "e621", "çin tuzu"],
     "category": "Aroma Artırıcı",
+    "category_en": "Flavor Enhancer",
     "risk": "high",
-    "note": "Umami tadını yapay biçimde yoğunlaştırarak aşırı tüketimi teşvik edebilen lezzet artırıcı."
+    "note": "Umami tadını yapay biçimde yoğunlaştırarak aşırı tüketimi teşvik edebilen lezzet artırıcı.",
+    "note_en": "Flavor enhancer that artificially intensifies umami taste and can encourage overconsumption."
   },
   {
     "name": "Disodyum Ribonükleotidler",
-    "aliases": ["disodyum guanilat", "disodyum inosinat", "disodyum 5-ribonükleotid", "e627", "e631", "e635"],
+    "name_en": "Disodium Ribonucleotides",
+    "aliases": ["disodyum guanilat", "disodyum inosinat", "disodyum 5-ribonükleotid", "disodium guanylate", "disodium inosinate", "disodium 5-ribonucleotides", "e627", "e631", "e635"],
     "category": "Aroma Artırıcı",
+    "category_en": "Flavor Enhancer",
     "risk": "high",
-    "note": "Cips, hazır çorba ve bulyonlarda MSG etkisini katlamak için kullanılan lezzet artırıcılar."
+    "note": "Cips, hazır çorba ve bulyonlarda MSG etkisini katlamak için kullanılan lezzet artırıcılar.",
+    "note_en": "Flavor enhancers used in chips, instant soups, and bouillons to amplify MSG potency."
   },
   {
     "name": "Yapay Aroma Verici",
-    "aliases": ["aroma verici", "aroma vericiler", "doğala özdeş aroma", "yapay aroma", "aromatisant"],
+    "name_en": "Artificial Flavoring",
+    "aliases": ["aroma verici", "aroma vericiler", "doğala özdeş aroma", "yapay aroma", "aromatisant", "artificial flavor", "artificial flavour", "artificial flavors", "artificial flavours", "flavouring", "flavoring", "flavourings", "flavorings", "nature identical flavor"],
     "category": "Aroma",
+    "category_en": "Flavoring",
     "risk": "low",
-    "note": "Doğal olmayan yollarla ürünün kokusunu ve tadını standartlaştırmak için eklenen endüstriyel aroma."
+    "note": "Doğal olmayan yollarla ürünün kokusunu ve tadını standartlaştırmak için eklenen endüstriyel aroma.",
+    "note_en": "Industrial flavoring added to standardize product aroma and taste through non-natural compounds."
   },
   {
     "name": "Sentetik Vanilin",
-    "aliases": ["vanilin", "etil vanilin", "vanillin"],
+    "name_en": "Synthetic Vanillin",
+    "aliases": ["vanilin", "etil vanilin", "vanillin", "ethyl vanillin"],
     "category": "Sentetik Aroma",
+    "category_en": "Synthetic Flavor",
     "risk": "low",
-    "note": "Doğal vanilya özütü yerine kullanılan ucuz sentetik vanilya aroması."
+    "note": "Doğal vanilya özütü yerine kullanılan ucuz sentetik vanilya aroması.",
+    "note_en": "Low-cost synthetic vanilla flavoring used in place of real vanilla extract."
   },
   {
     "name": "Karamel Renklendirici (E150c/d)",
-    "aliases": ["amonyak karamel", "sülfit amonyak karamel", "e150c", "e150d", "karamel renklendirici"],
+    "name_en": "Caramel Color (E150c/d)",
+    "aliases": ["amonyak karamel", "sülfit amonyak karamel", "e150c", "e150d", "karamel renklendirici", "caramel color", "caramel colour", "ammonia caramel", "sulfite ammonia caramel"],
     "category": "Renklendirici",
+    "category_en": "Colorant",
     "risk": "high",
-    "note": "Kola ve soslarda kullanılan amonyaklı karamel türü; üretiminde 4-MEI yan ürünü oluşabilir."
+    "note": "Kola ve soslarda kullanılan amonyaklı karamel türü; üretiminde 4-MEI yan ürünü oluşabilir.",
+    "note_en": "Ammonia-processed caramel color used in colas and sauces; manufacturing can form 4-MEI byproducts."
   },
   {
     "name": "Tartrazin (Sarı Boya)",
-    "aliases": ["tartrazin", "tartrazine", "e102"],
+    "name_en": "Tartrazine (Yellow 5)",
+    "aliases": ["tartrazin", "tartrazine", "yellow 5", "fd&c yellow 5", "e102"],
     "category": "Sentetik Renklendirici",
+    "category_en": "Synthetic Colorant",
     "risk": "high",
-    "note": "Çocuklarda aktivite ve dikkat üzerinde olumsuz etki uyarısı gerektiren azo boya."
+    "note": "Çocuklarda aktivite ve dikkat üzerinde olumsuz etki uyarısı gerektiren azo boya.",
+    "note_en": "Synthetic azo dye requiring warning labels regarding adverse effects on activity and attention in children."
   },
   {
     "name": "Sunset Yellow (Turuncu Boya)",
-    "aliases": ["sunset yellow", "günbatımı sarısı", "e110"],
+    "name_en": "Sunset Yellow (Yellow 6)",
+    "aliases": ["sunset yellow", "günbatımı sarısı", "yellow 6", "fd&c yellow 6", "e110"],
     "category": "Sentetik Renklendirici",
+    "category_en": "Synthetic Colorant",
     "risk": "high",
-    "note": "İçecek ve şekerlemelerde kullanılan, çocuklarda dikkat etkisi uyarısına tabi sentetik boya."
+    "note": "İçecek ve şekerlemelerde kullanılan, çocuklarda dikkat etkisi uyarısına tabi sentetik boya.",
+    "note_en": "Synthetic dye used in beverages and candies, subject to warnings for attention effects in children."
   },
   {
     "name": "Allura Red (Kırmızı Boya)",
-    "aliases": ["allura red", "allura kırmızısı", "e129"],
+    "name_en": "Allura Red (Red 40)",
+    "aliases": ["allura red", "allura kırmızısı", "red 40", "fd&c red 40", "e129"],
     "category": "Sentetik Renklendirici",
+    "category_en": "Synthetic Colorant",
     "risk": "high",
-    "note": "Atıştırmalık ve içeceklerde kullanılan sentetik kırmızı azo boya."
+    "note": "Atıştırmalık ve içeceklerde kullanılan sentetik kırmızı azo boya.",
+    "note_en": "Synthetic red azo dye commonly used in snacks, candies, and drinks."
   },
   {
     "name": "Brilliant Blue (Mavi Boya)",
-    "aliases": ["brilliant blue", "parlak mavi", "e133"],
+    "name_en": "Brilliant Blue (Blue 1)",
+    "aliases": ["brilliant blue", "parlak mavi", "blue 1", "fd&c blue 1", "e133"],
     "category": "Sentetik Renklendirici",
+    "category_en": "Synthetic Colorant",
     "risk": "medium",
-    "note": "Şekerleme ve içeceklerde kullanılan sentetik mavi gıda boyası."
+    "note": "Şekerleme ve içeceklerde kullanılan sentetik mavi gıda boyası.",
+    "note_en": "Synthetic blue food dye used in confectionery and beverages."
   },
   {
     "name": "Karmin / Koşineal",
-    "aliases": ["karmin", "koşineal", "carmine", "e120"],
+    "name_en": "Carmine / Cochineal",
+    "aliases": ["karmin", "koşineal", "carmine", "cochineal", "e120"],
     "category": "Renklendirici",
+    "category_en": "Colorant",
     "risk": "medium",
-    "note": "Böcek özütünden elde edilen kırmızı boya; hassas kişilerde alerjik reaksiyon yapabilir."
+    "note": "Böcek özütünden elde edilen kırmızı boya; hassas kişilerde alerjik reaksiyon yapabilir.",
+    "note_en": "Red pigment derived from scale insects; may trigger allergic reactions in sensitive individuals."
   },
   {
     "name": "Titanyum Dioksit",
+    "name_en": "Titanium Dioxide",
     "aliases": ["titanyum dioksit", "titanium dioxide", "e171"],
     "category": "Renklendirici",
+    "category_en": "Colorant",
     "risk": "high",
-    "note": "Beyazlatıcı pigment; AB'de gıda katkısı olarak kullanımı yasaklanmıştır."
+    "note": "Beyazlatıcı pigment; AB'de gıda katkısı olarak kullanımı yasaklanmıştır.",
+    "note_en": "Whitening pigment; banned as a food additive in the European Union."
   },
   {
     "name": "Mono ve Digliseritler",
-    "aliases": ["yağ asitlerinin mono ve digliseritleri", "mono ve digliseritler", "e471", "e472"],
+    "name_en": "Mono- and Diglycerides",
+    "aliases": ["yağ asitlerinin mono ve digliseritleri", "mono ve digliseritler", "mono and diglycerides", "mono- and diglycerides", "mono and diglycerides of fatty acids", "e471", "e472"],
     "category": "Emülgatör",
+    "category_en": "Emulsifier",
     "risk": "medium",
-    "note": "Ultra işlenmiş unlu mamul ve dondurmalarda doku sabitleyici olarak kullanılan endüstriyel emülgatör."
+    "note": "Ultra işlenmiş unlu mamul ve dondurmalarda doku sabitleyici olarak kullanılan endüstriyel emülgatör.",
+    "note_en": "Industrial emulsifier used to stabilize texture in ultra-processed baked goods and ice creams."
   },
   {
     "name": "Polisorbat 80 / 60",
-    "aliases": ["polisorbat 80", "polisorbat 60", "polysorbate 80", "e433", "e435"],
+    "name_en": "Polysorbate 80 / 60",
+    "aliases": ["polisorbat 80", "polisorbat 60", "polysorbate 80", "polysorbate 60", "e433", "e435"],
     "category": "Emülgatör",
+    "category_en": "Emulsifier",
     "risk": "high",
-    "note": "Sos ve dondurmalarda kullanılan sentetik emülgatör; bağırsak bariyeri üzerine olumsuz bulgular mevcuttur."
+    "note": "Sos ve dondurmalarda kullanılan sentetik emülgatör; bağırsak bariyeri üzerine olumsuz bulgular mevcuttur.",
+    "note_en": "Synthetic emulsifier in sauces and ice creams; studies suggest potential disruption to the intestinal barrier."
   },
   {
     "name": "Karragenan",
+    "name_en": "Carrageenan",
     "aliases": ["karragenan", "carrageenan", "e407"],
     "category": "Kıvam Artırıcı",
+    "category_en": "Thickener",
     "risk": "medium",
-    "note": "Sütlü tatlı ve et ürünlerinde kıvam artırıcı; hassas bağırsaklarda inflamasyon tartışmaları vardır."
+    "note": "Sütlü tatlı ve et ürünlerinde kıvam artırıcı; hassas bağırsaklarda inflamasyon tartışmaları vardır.",
+    "note_en": "Thickener used in dairy desserts and deli meats; debated for potential gut inflammation in sensitive individuals."
   },
   {
     "name": "Karboksimetil Selüloz (CMC)",
-    "aliases": ["karboksimetil selüloz", "selüloz gam", "sodyum karboksimetil selüloz", "e466"],
+    "name_en": "Carboxymethyl Cellulose (CMC)",
+    "aliases": ["karboksimetil selüloz", "selüloz gam", "sodyum karboksimetil selüloz", "carboxymethyl cellulose", "cellulose gum", "sodium carboxymethyl cellulose", "e466"],
     "category": "Kıvam Artırıcı",
+    "category_en": "Thickener",
     "risk": "medium",
-    "note": "İşlenmiş sos ve dondurmalarda kullanılan sentetik kıvam artırıcı."
+    "note": "İşlenmiş sos ve dondurmalarda kullanılan sentetik kıvam artırıcı.",
+    "note_en": "Synthetic thickener and stabilizer used in processed sauces and ice creams."
   },
   {
     "name": "Fosfat Tuzları",
-    "aliases": ["sodyum fosfat", "difosfat", "trifosfat", "polifosfat", "fosforik asit", "e338", "e339", "e450", "e451", "e452"],
+    "name_en": "Phosphate Salts",
+    "aliases": ["sodyum fosfat", "difosfat", "trifosfat", "polifosfat", "fosforik asit", "sodium phosphate", "disodium phosphate", "trisodium phosphate", "diphosphate", "triphosphate", "polyphosphate", "phosphoric acid", "e338", "e339", "e450", "e451", "e452"],
     "category": "Asitlik Düzenleyici / Stabilizatör",
+    "category_en": "Acidity Regulator / Stabilizer",
     "risk": "medium",
-    "note": "Kola, işlenmiş peynir ve şarküteride bulunur; fazla inorganik fosfat böbrek ve kemik sağlığını zorlayabilir."
+    "note": "Kola, işlenmiş peynir ve şarküteride bulunur; fazla inorganik fosfat böbrek ve kemik sağlığını zorlayabilir.",
+    "note_en": "Found in colas, processed cheese, and deli meats; excess inorganic phosphate can strain kidney and bone health."
   },
   {
     "name": "Soya Lesitini",
-    "aliases": ["soya lesitini", "soy lecithin"],
+    "name_en": "Soy Lecithin",
+    "aliases": ["soya lesitini", "soy lecithin", "soya lecithin"],
     "category": "Emülgatör",
+    "category_en": "Emulsifier",
     "risk": "low",
-    "note": "Çikolata ve bisküvilerde yağ-su karışımını tutar; yaygın alerjendir ve genelde rafine soyadan üretilir."
+    "note": "Çikolata ve bisküvilerde yağ-su karışımını tutar; yaygın alerjendir ve genelde rafine soyadan üretilir.",
+    "note_en": "Binds oil and water in chocolates and biscuits; a common allergen typically extracted from refined soy."
   },
   {
     "name": "Endüstriyel Un / Ekmek Enzimleri",
+    "name_en": "Industrial Flour / Baking Enzymes",
     "aliases": [
       "fungal amilaz",
       "fungal alfa amilaz",
       "alfa amilaz",
       "amilaz",
+      "fungal amylase",
+      "fungal alpha-amylase",
+      "alpha-amylase",
+      "alpha amylase",
+      "amylase",
       "e1100",
       "hemiselülaz",
       "hemiselulaz",
+      "hemicellulase",
       "lipaz",
+      "lipase",
       "e1104"
     ],
     "category": "Endüstriyel İşlem Yardımcısı",
+    "category_en": "Industrial Processing Aid",
     "risk": "info",
-    "note": "Hamurun kabarması ve geç bayatlaması için kullanılan endüstriyel enzimlerdir. Pişme sırasında etkisizleştikleri için puan kırılmaz, ancak ürünün fabrikasyon üretildiğini gösterir."
+    "note": "Hamurun kabarması ve geç bayatlaması için kullanılan endüstriyel enzimlerdir. Pişme sırasında etkisizleştikleri için puan kırılmaz, ancak ürünün fabrikasyon üretildiğini gösterir.",
+    "note_en": "Industrial enzymes used to boost dough rise and delay staling. Deactivated during baking so no points are deducted, though they indicate factory-scale processing."
   },
   {
     "name": "Gam Arabik / Arap Zamkı (E414)",
+    "name_en": "Gum Arabic / Acacia Gum (E414)",
     "aliases": [
       "gam arabik",
       "arap zamkı",
@@ -310,8 +441,9 @@
       "e414"
     ],
     "category": "Doğal Kıvam Verici / Parlatıcı",
+    "category_en": "Natural Thickener / Glazing Agent",
     "risk": "info",
-    "note": "Akasya ağacı reçinesinden elde edilen doğal çözünür lif. Kıvam, emülsiyon veya parlaklık için kullanılır; güvenli kabul edildiğinden puan kırılmaz (hassas midelerde yüksek miktarda şişkinlik yapabilir)."
+    "note": "Akasya ağacı reçinesinden elde edilen doğal çözünür lif. Kıvam, emülsiyon veya parlaklık için kullanılır; güvenli kabul edildiğinden puan kırılmaz (hassas midelerde yüksek miktarda şişkinlik yapabilir).",
+    "note_en": "Natural soluble fiber harvested from acacia tree sap. Used for texture, emulsification, or glaze; considered safe so no points are deducted (high amounts may cause bloating in sensitive stomachs)."
   }
-  
 ]
