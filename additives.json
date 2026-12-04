@@ -295,6 +295,23 @@
     "category": "Endüstriyel İşlem Yardımcısı",
     "risk": "info",
     "note": "Hamurun kabarması ve geç bayatlaması için kullanılan endüstriyel enzimlerdir. Pişme sırasında etkisizleştikleri için puan kırılmaz, ancak ürünün fabrikasyon üretildiğini gösterir."
+  },
+  {
+    "name": "Gam Arabik / Arap Zamkı (E414)",
+    "aliases": [
+      "gam arabik",
+      "arap zamkı",
+      "arap zamki",
+      "akasya gamı",
+      "akasya gami",
+      "akasya zamkı",
+      "gum arabic",
+      "acacia gum",
+      "e414"
+    ],
+    "category": "Doğal Kıvam Verici / Parlatıcı",
+    "risk": "info",
+    "note": "Akasya ağacı reçinesinden elde edilen doğal çözünür lif. Kıvam, emülsiyon veya parlaklık için kullanılır; güvenli kabul edildiğinden puan kırılmaz (hassas midelerde yüksek miktarda şişkinlik yapabilir)."
   }
   
 ]
